@@ -38,7 +38,7 @@ jobs:
             echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.secrets.outputs.configured == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - if: steps.secrets.outputs.configured == 'true'
         uses: supabase/setup-cli@v1
         with:
