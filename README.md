@@ -2,6 +2,8 @@
 
 Marketing site plus a signed-in client portal where clients reserve a production pilot (one-time deposit) and manage a monthly support retainer.
 
+> **First time setting this up?** Follow **[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)**, a click-by-click walkthrough from zero to a working test payment. Run `npm run check:setup` at any point to see what is still missing.
+
 | Concern | Service | Where it lives |
 | --- | --- | --- |
 | App framework & hosting | Next.js 15 (App Router) on Vercel | `src/app` |
@@ -58,6 +60,8 @@ Useful scripts:
 | `npm run email:dev` | Preview email templates at http://localhost:3001 |
 | `npm run lint` / `typecheck` / `test` | Same checks CI runs |
 | `npm run db:types` | Regenerate `database.types.ts` from the linked Supabase project |
+| `npm run setup:stripe` | Create the Stripe prices and write their IDs to `.env.local` |
+| `npm run check:setup` | Test every key in `.env.local` against the real services |
 
 Test a payment end to end: run `npm run dev` and `npm run stripe:listen`, sign in, click **Pay deposit**, and pay with card `4242 4242 4242 4242`.
 
@@ -85,6 +89,7 @@ Test a payment end to end: run `npm run dev` and `npm run stripe:listen`, sign i
 2. **Settings → Billing → Customer portal.** Enable it, and allow updating payment methods, viewing invoices and canceling subscriptions.
 3. **Developers → Webhooks → Add endpoint**
    - URL: `https://yourdomain.com/api/stripe/webhook`
+   - API version: `2026-08-26.dahlia`, the version the bundled `stripe` SDK uses. Events are serialized with the endpoint’s version.
    - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `charge.refunded`
    - Copy the signing secret → `STRIPE_WEBHOOK_SECRET`
 4. Optional: **Settings → Customer emails.** Turn on receipts for successful payments.

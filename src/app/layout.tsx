@@ -1,16 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Mulish, Source_Code_Pro } from "next/font/google";
+import localFont from "next/font/local";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const mulish = Mulish({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-mulish", display: "swap" });
-const instrument = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Self-hosted variable fonts (from @fontsource-variable): no network calls at build
+// time, which keeps CI deterministic, and no third-party font requests for visitors.
+const mulish = localFont({
+  src: "../../node_modules/@fontsource-variable/mulish/files/mulish-latin-wght-normal.woff2",
+  weight: "200 1000",
+  variable: "--font-mulish",
+  display: "swap",
+});
+const instrument = localFont({
+  src: "../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2",
+  weight: "400 700",
   variable: "--font-instrument",
   display: "swap",
 });
-const sourceCode = Source_Code_Pro({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-source-code", display: "swap" });
+const sourceCode = localFont({
+  src: "../../node_modules/@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2",
+  weight: "200 900",
+  variable: "--font-source-code",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),

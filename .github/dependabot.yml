@@ -1,21 +1,21 @@
 version: 2
 updates:
+  # Minor and patch updates only. Major versions (TypeScript, Tailwind, ESLint,
+  # Next.js, Stripe API versions, …) need code changes: upgrade them deliberately.
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       radix: { patterns: ["@radix-ui/*"] }
       supabase: { patterns: ["@supabase/*"] }
       react-email: { patterns: ["@react-email/*", "react-email"] }
+      fonts: { patterns: ["@fontsource-variable/*"] }
       tooling:
         patterns: ["eslint*", "@eslint/*", "typescript", "vitest", "@types/*", "tailwindcss*", "@tailwindcss/*", "postcss", "autoprefixer"]
-    ignore:
-      # Next 16 is a major upgrade (middleware → proxy); do it deliberately.
-      - dependency-name: next
-        update-types: ["version-update:semver-major"]
-      - dependency-name: eslint-config-next
-        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
