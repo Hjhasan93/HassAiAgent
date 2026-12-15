@@ -1,0 +1,15 @@
+<!-- Supabase → Authentication → Email Templates → "Magic Link" AND "Confirm signup".
+     {{ .RedirectTo }} already contains ?next=…, so the token params are appended with &. -->
+<h2 style="font-family:Arial,sans-serif;color:#0B1221">Sign in to Kestrel AI</h2>
+<p style="font-family:Arial,sans-serif;color:#5B6B82;font-size:15px;line-height:24px">
+  Click the button below to sign in to your client portal. This link expires in 1 hour and can be used once.
+</p>
+<p>
+  <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email"
+     style="display:inline-block;background:#4D8EFF;color:#001A42;font-family:Arial,sans-serif;font-weight:600;font-size:14px;padding:12px 20px;border-radius:8px;text-decoration:none">
+    Sign in to Kestrel AI
+  </a>
+</p>
+<p style="font-family:Arial,sans-serif;color:#5B6B82;font-size:13px">
+  If you didn’t request this, you can safely ignore this email.
+</p>

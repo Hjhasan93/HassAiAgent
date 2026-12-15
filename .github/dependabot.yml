@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      radix: { patterns: ["@radix-ui/*"] }
+      supabase: { patterns: ["@supabase/*"] }
+      react-email: { patterns: ["@react-email/*", "react-email"] }
+      tooling:
+        patterns: ["eslint*", "@eslint/*", "typescript", "vitest", "@types/*", "tailwindcss*", "@tailwindcss/*", "postcss", "autoprefixer"]
+    ignore:
+      # Next 16 is a major upgrade (middleware → proxy); do it deliberately.
+      - dependency-name: next
+        update-types: ["version-update:semver-major"]
+      - dependency-name: eslint-config-next
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

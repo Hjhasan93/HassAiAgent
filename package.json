@@ -1,0 +1,56 @@
+{
+  "name": "kestrel-ai",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "email:dev": "email dev --dir src/emails --port 3001",
+    "db:types": "supabase gen types typescript --linked --schema public > src/lib/supabase/database.types.ts",
+    "stripe:listen": "stripe listen --forward-to localhost:3000/api/stripe/webhook"
+  },
+  "dependencies": {
+    "@radix-ui/react-avatar": "^1.3.4",
+    "@radix-ui/react-collapsible": "^1.2.4",
+    "@radix-ui/react-label": "^2.1.20",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-tabs": "^1.2.4",
+    "@radix-ui/react-toggle-group": "^1.2.4",
+    "@react-email/components": "^0.5.7",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resend": "^6.4.2",
+    "server-only": "^0.0.1",
+    "stripe": "^22.6.2",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/forms": "^0.5.11",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "postcss": "^8.5.35",
+    "react-email": "^4.3.2",
+    "tailwindcss": "^3.4.19",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,19 @@
+# Local development stack (`supabase start`). Hosted project settings are
+# configured in the Supabase dashboard — see README → "Supabase".
+project_id = "kestrel-ai"
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+
+[auth.email]
+enable_signup = true
+otp_expiry = 3600
+
+[auth.email.template.magic_link]
+subject = "Sign in to Kestrel AI"
+content_path = "./supabase/templates/magic-link.html"
+
+[auth.email.template.confirmation]
+subject = "Sign in to Kestrel AI"
+content_path = "./supabase/templates/magic-link.html"
